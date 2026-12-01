@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect
+    width="64"
+    height="64"
+    rx="16"
+    fill="#050505"
+  />
+  <text
+    x="31"
+    y="47"
+    font-family="Arial,sans-serif"
+    font-weight="700"
+    font-size="49"
+    text-anchor="middle"
+    fill="#00b5cb"
+  >k.</text>
+</svg>
