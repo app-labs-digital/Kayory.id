@@ -4,6 +4,7 @@ import type { ModelViewerElement } from '@google/model-viewer';
 import ProductPhoto from './ProductPhoto';
 import { products, type Product } from '@/data/products';
 import Image from 'next/image';
+import { assetPath } from '@/data/asset-path';
 import { Minus, Plus } from 'lucide-react';
 import { createElement, useCallback, useEffect, useRef, useState } from 'react';
 
@@ -163,7 +164,7 @@ export default function CoasterViewer({ product: selected }: { product?: Product
   return (
     <div className={`coaster-showcase ${showControls ? 'coaster-showcase--controls' : ''}`} data-state={status}>
       <div className="coaster-stage">
-        {showControls ? <Image src="/models/kayory-coaster-boduo.webp" alt="Coaster biru dengan logo BODUO" fill sizes="(max-width: 768px) 100vw, 48vw" className="coaster-poster" aria-hidden={status === 'ready'} /> : status === 'error' ? <ProductPhoto cutout product={product} className="coaster-poster" /> : status === 'loading' ? <span className="viewer-loading mono" role="status">Menyiapkan produk…</span> : null}
+        {showControls ? <Image src={assetPath('/models/kayory-coaster-boduo.webp')} alt="Coaster biru dengan logo BODUO" fill sizes="(max-width: 768px) 100vw, 48vw" className="coaster-poster" aria-hidden={status === 'ready'} /> : status === 'error' ? <ProductPhoto cutout product={product} className="coaster-poster" /> : status === 'loading' ? <span className="viewer-loading mono" role="status">Menyiapkan produk…</span> : null}
 
         {createElement('model-viewer', {
           ref: viewerRef,

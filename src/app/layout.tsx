@@ -1,3 +1,4 @@
+import { assetPath } from '@/data/asset-path';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   icons: {
-    icon: '/brand/favicon.svg',
+    icon: assetPath('/brand/favicon.svg'),
   },
 };
 

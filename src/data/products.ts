@@ -1,3 +1,5 @@
+import { assetPath } from './asset-path';
+
 export type Category = 'all' | 'keychain' | 'patch' | 'label' | 'coaster' | 'magnet' | 'pin';
 export type Product = {
  id: string; name: string; subtitle: string; description: string;
@@ -216,6 +218,14 @@ export const products: Product[] = [
     "inquiryText": "Halo Kayory.id, saya ingin konsultasi Custom Pin. Bisa dibantu informasi pilihan bahan dan pemesanannya?"
   }
 ];
+
+for (const product of products) {
+  product.image = assetPath(product.image);
+  product.alternateImage = assetPath(product.alternateImage);
+  product.artwork = assetPath(product.artwork);
+  if (product.cutout) product.cutout = assetPath(product.cutout);
+  if (product.model) product.model = assetPath(product.model);
+}
 
 export const categories: { id: Category; label: string }[] = [
   {
