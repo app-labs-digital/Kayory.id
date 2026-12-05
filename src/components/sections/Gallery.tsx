@@ -55,7 +55,7 @@ export default function Gallery({ onSelect }: GalleryProps) {
             <i>things.</i>
           </span>
 
-          <ProductPhoto cutout
+          <ProductPhoto variant="alternate"
             className="gallery-charm"
             product={products[3]}
             width={330}
@@ -81,7 +81,7 @@ export default function Gallery({ onSelect }: GalleryProps) {
             <i>you.</i>
           </span>
 
-          <ProductPhoto cutout
+          <ProductPhoto variant="alternate"
             className="gallery-charm"
             product={products[6]}
             width={330}
@@ -105,14 +105,14 @@ export default function Gallery({ onSelect }: GalleryProps) {
             better together
           </span>
 
-          <ProductPhoto cutout
+          <ProductPhoto variant="alternate"
             className="gallery-charm"
             product={products[4]}
             width={280}
             height={370}
           />
 
-          <ProductPhoto cutout
+          <ProductPhoto variant="alternate"
             className="gallery-charm second-charm"
             product={products[0]}
             width={280}

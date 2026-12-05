@@ -65,8 +65,8 @@ export default function Footer() {
               <Image
                 src={site.storePhoto}
                 alt={site.storePhotoAlt}
-                width={1200}
-                height={800}
+                width={960}
+                height={1280}
                 sizes="(max-width: 768px) 100vw, 45vw"
               />
             ) : (

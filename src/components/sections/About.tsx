@@ -34,7 +34,7 @@ export default function About() {
         </h2>
 
         <div className="about-charm" data-parallax>
-          <ProductPhoto cutout
+          <ProductPhoto variant="alternate"
             product={products[1]}
             width={310}
             height={400}

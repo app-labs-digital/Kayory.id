@@ -1,3 +1,5 @@
+import { assetPath } from './asset-path';
+
 export const site = {
   name: 'Kayory.id',
   tagline: 'Small Things. Big Personality.',
@@ -16,8 +18,7 @@ export const site = {
   googleMapsUrl: '[GOOGLE_MAPS_URL]',
   googleMapsEmbedUrl: null as string | null,
 
-  // Contoh: '/images/toko-kayory.webp'
-  storePhoto: null as string | null,
+  storePhoto: assetPath('/products/asset_kayory_tambahan/toko-fisik.webp'),
   storePhotoAlt: 'Tampak depan toko Kayory.id',
 
   defaultMessage:

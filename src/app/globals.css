@@ -4367,6 +4367,7 @@ dialog {
 
 .footer-store-photo > img {
   object-fit: cover;
+  object-position: center 67%;
 }
 
 .footer-store-photo > figcaption {
@@ -4880,6 +4881,9 @@ dialog {
   height: clamp(320px, 43svh, 480px);
   margin: 0;
 }
+.hero-highlight model-viewer::part(default-progress-bar) {
+  display: none;
+}
 .highlight-stage--coaster {
   background: transparent;
 }
@@ -4993,8 +4997,6 @@ dialog {
   overflow: hidden;
 }
 .product-photo-frame > img { object-fit: contain; }
-.product-photo-orange { inset-inline: 30%; }
-.product-photo-orange > img { object-fit: cover; object-position: right center; }
 .product-photo-missing {
   display: grid;
   place-items: center;
@@ -5029,7 +5031,6 @@ dialog {
 }
 
 
-/* Product-only cutouts keep the original editorial backgrounds visible. */
 .viewer-loading {
   position: absolute;
   inset: 0;
@@ -5038,42 +5039,52 @@ dialog {
   color: var(--muted);
   font-size: 11px;
 }
-.about-charm .product-cutout img { transform: none; }
-.process-visual .product-cutout {
+.about-charm .product-photo img { transform: none; }
+.about-charm .product-photo-frame {
+  inset-block-start: auto;
+  aspect-ratio: 1;
+}
+.process-visual .product-photo {
   filter: drop-shadow(20px 20px 24px #0007);
   opacity: 1;
 }
 
-.collection-keychain.product-cutout { height: 86%; }
-.gallery-charm.product-cutout { position: absolute; }
-.gallery-one .gallery-charm.product-cutout {
+.collection-keychain.product-photo { height: 86%; }
+.gallery-charm.product-photo { position: absolute; }
+.gallery-one .gallery-charm.product-photo {
   width: 45%;
   height: 52%;
   right: 4%;
   bottom: 10%;
   transform: rotate(12deg);
 }
-.gallery-two .gallery-charm.product-cutout {
+.gallery-one .gallery-art-type { z-index: 2; }
+.gallery-two .gallery-charm.product-photo {
   width: 48%;
   height: 70%;
   right: 4%;
   bottom: 10%;
 }
-.gallery-three > .gallery-charm.product-cutout {
+.gallery-three > .gallery-charm.product-photo {
   width: 43%;
   height: 54%;
   right: 7%;
   bottom: 10%;
 }
-.gallery-three > .second-charm.product-cutout {
+.gallery-three > .second-charm.product-photo {
   width: 30%;
   height: 57%;
   right: 55%;
   bottom: 9%;
 }
 
+@media (max-width: 1100px) {
+  .about-charm { width: 140px; }
+}
+
 @media (max-width: 600px) {
-  .gallery-two .gallery-charm.product-cutout {
+  .about-charm { width: clamp(100px, 27vw, 134px); }
+  .gallery-two .gallery-charm.product-photo {
     width: 44%;
     height: 48%;
     bottom: 8%;

@@ -105,7 +105,7 @@ export default function Process() {
             <div className="process-grid" />
             <div className="process-orbit" />
 
-            <ProductPhoto cutout
+            <ProductPhoto
               product={products[active]}
               key={active}
               width={340}

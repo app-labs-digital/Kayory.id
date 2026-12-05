@@ -84,7 +84,7 @@ export default function ProductModal({
             KAYORY OBJECTS / {product.id.toUpperCase()}
           </span>
 
-          <ProductPhoto product={product} width={480} height={620} className="modal-product" />
+          <ProductPhoto variant="alternate" product={product} width={480} height={620} className="modal-product" />
 
         </div>
 

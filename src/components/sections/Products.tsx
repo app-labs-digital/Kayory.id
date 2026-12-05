@@ -111,7 +111,7 @@ export default function Products({
           onClick={() => onSelect(product)}
           aria-label={`Take a closer look at ${product.name}`}
         >
-          <ProductPhoto cutout
+          <ProductPhoto
             key={product.id}
             product={product}
             width={440}
