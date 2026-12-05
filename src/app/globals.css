@@ -2386,7 +2386,8 @@ dialog {
 }
 
 .modal-info {
-  padding: 75px 40px 35px;
+  align-content: center;
+  padding: 48px 40px;
 }
 
 .modal-info > .eyebrow {
@@ -2431,38 +2432,6 @@ dialog {
   color: #d1dcdf;
 }
 
-.color-options {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  margin: 24px 0;
-}
-
-.color-options legend {
-  font-size: 9px;
-  color: #8fa3aa;
-  margin-bottom: 12px;
-}
-
-.color-options > button {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 3px solid #0e1619;
-  outline: 1px solid transparent;
-  transition: outline-color 0.3s;
-}
-
-.color-options > button.selected {
-  outline-color: var(--ink);
-}
-
-.color-options > span {
-  font-size: 9px;
-  color: #8da2a9;
-  margin-left: 10px;
-}
-
 .modal-info .button {
   font-size: 11px;
   width: 100%;
@@ -2471,6 +2440,11 @@ dialog {
 
 .modal-info > .inquiry-wrap {
   width: 100%;
+}
+
+.modal-info > .button,
+.modal-info > .inquiry-wrap {
+  margin-top: 24px;
 }
 
 .modal-fine {
@@ -3215,7 +3189,7 @@ dialog {
     min-height: 580px;
   }
 
-  .modal-info { padding: 65px 28px 30px; }
+  .modal-info { padding: 40px 28px; }
   .modal-info h2 { font-size: 31px; }
   .modal-description { font-size: 11px; }
 
@@ -3952,7 +3926,6 @@ dialog {
     padding: 12px 0;
   }
 
-  .color-options { margin: 20px 0; }
   .modal-info .button { font-size: 11px; }
   .modal-fine { font-size: 7px; }
 
@@ -5158,12 +5131,8 @@ dialog {
 }
 .modal-close { width: 44px; height: 44px; }
 .modal-art { background: #fff; }
-.modal-art[data-background='cyan'] { background: var(--cyan); }
-.modal-art[data-background='graphite'] { background: #252b2d; }
 .modal-art::before { background: none; }
 .modal-art > .eyebrow { color: #30454b; }
-.modal-art[data-background='graphite'] > .eyebrow { color: #aac1c8; }
-.modal-background-options { margin-bottom: 16px; }
 
 @media (min-width: 360px) and (max-width: 768px) {
   .products-section .collection-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }

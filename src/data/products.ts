@@ -7,7 +7,7 @@ export type Product = {
  image: string; cutout: string; heroFallback?: string; alternateImage: string; artwork: string; model: string | null;
  modelScale?: number;
  modelRotation?: [number, number, number];
- material: string; dimensions: string; colors: string[];
+ material: string; dimensions: string;
  category: Exclude<Category, 'all'>; customization: string; inquiryText: string;
  accent: string; shape: 'tag' | 'flower' | 'pill' | 'heart' | 'star' | 'square';
 };
@@ -35,11 +35,6 @@ export const products: Product[] = [
     "artwork": "/products/keychain-acrylic-face.svg",
     "model": "/showcase-optimized/majestic_boys_acrylic-webp-8dc40d2c8f96.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
-    "colors": [
-      "#02b3cf",
-      "#f2f4f4",
-      "#494949"
-    ],
     "customization": "Logo, ilustrasi, tulisan, warna, dan bentuk. Detail produksi dikonfirmasi sesuai desain.",
     "inquiryText": "Halo Kayory.id, saya ingin konsultasi Keychain Acrylic. Bisa dibantu informasi pilihan bahan dan pemesanannya?"
   },
@@ -59,11 +54,6 @@ export const products: Product[] = [
     "artwork": "/products/keychain-rubber-face.svg",
     "model": "/showcase-optimized/sunpride_rubber-webp-7a62c104a001.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
-    "colors": [
-      "#668d87",
-      "#f2f4f4",
-      "#494949"
-    ],
     "customization": "Logo, ilustrasi, tulisan, warna, dan bentuk. Detail produksi dikonfirmasi sesuai desain.",
     "inquiryText": "Halo Kayory.id, saya ingin konsultasi Keychain Rubber. Bisa dibantu informasi pilihan bahan dan pemesanannya?"
   },
@@ -83,11 +73,6 @@ export const products: Product[] = [
     "artwork": "/products/keychain-enamel-face.svg",
     "model": "/showcase-optimized/enamel_orange-webp-75733fdaac47.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
-    "colors": [
-      "#b39b72",
-      "#f2f4f4",
-      "#494949"
-    ],
     "customization": "Logo, ilustrasi, tulisan, warna, dan bentuk. Detail produksi dikonfirmasi sesuai desain.",
     "inquiryText": "Halo Kayory.id, saya ingin konsultasi Keychain Enamel. Bisa dibantu informasi pilihan bahan dan pemesanannya?"
   },
@@ -107,11 +92,6 @@ export const products: Product[] = [
     "artwork": "/products/patch-face.svg",
     "model": "/showcase-optimized/3xkick_rubber_patch_v3-meshopt-3fbce97460db.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
-    "colors": [
-      "#789a91",
-      "#f2f4f4",
-      "#494949"
-    ],
     "customization": "Logo, ilustrasi, tulisan, warna, dan bentuk. Detail produksi dikonfirmasi sesuai desain.",
     "inquiryText": "Halo Kayory.id, saya ingin konsultasi Custom Patch. Bisa dibantu informasi pilihan bahan dan pemesanannya?"
   },
@@ -131,11 +111,6 @@ export const products: Product[] = [
     "artwork": "/products/patch-velcro-face.svg",
     "model": "/showcase-optimized/kri_john_lie_velcro-meshopt-b61a213f19aa.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
-    "colors": [
-      "#647780",
-      "#f2f4f4",
-      "#494949"
-    ],
     "customization": "Logo, ilustrasi, tulisan, warna, dan bentuk. Detail produksi dikonfirmasi sesuai desain.",
     "inquiryText": "Halo Kayory.id, saya ingin konsultasi Patch Velcro. Bisa dibantu informasi pilihan bahan dan pemesanannya?"
   },
@@ -155,11 +130,6 @@ export const products: Product[] = [
     "artwork": "/products/label-rubber-face.svg",
     "model": "/showcase-optimized/patterne_rubber_label_v2-meshopt-5ea283b7dd2c.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
-    "colors": [
-      "#b38e78",
-      "#f2f4f4",
-      "#494949"
-    ],
     "customization": "Logo, ilustrasi, tulisan, warna, dan bentuk. Detail produksi dikonfirmasi sesuai desain.",
     "inquiryText": "Halo Kayory.id, saya ingin konsultasi Label Rubber. Bisa dibantu informasi pilihan bahan dan pemesanannya?"
   },
@@ -179,11 +149,6 @@ export const products: Product[] = [
     "artwork": "/products/coaster-face.svg",
     "model": "/showcase-optimized/kayory_coaster_boduo-webp-dd078015dbac.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
-    "colors": [
-      "#02b3cf",
-      "#f2f4f4",
-      "#494949"
-    ],
     "customization": "Logo, ilustrasi, tulisan, warna, dan bentuk. Detail produksi dikonfirmasi sesuai desain.",
     "inquiryText": "Halo Kayory.id, saya ingin konsultasi Custom Coaster. Bisa dibantu informasi pilihan bahan dan pemesanannya?"
   },
@@ -202,11 +167,6 @@ export const products: Product[] = [
     "artwork": "/products/magnet-face.svg",
     "model": "/showcase-optimized/custom_acrylic_magnet_v2-webp-a55b9ab777e9.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
-    "colors": [
-      "#8e9d89",
-      "#f2f4f4",
-      "#494949"
-    ],
     "customization": "Logo, ilustrasi, tulisan, warna, dan bentuk. Detail produksi dikonfirmasi sesuai desain.",
     "inquiryText": "Halo Kayory.id, saya ingin konsultasi Custom Magnet. Bisa dibantu informasi pilihan bahan dan pemesanannya?"
   },
@@ -225,11 +185,6 @@ export const products: Product[] = [
     "artwork": "/products/pin-face.svg",
     "model": "/models/custom_enamel_pin_gold.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
-    "colors": [
-      "#b39b72",
-      "#f2f4f4",
-      "#494949"
-    ],
     "customization": "Logo, ilustrasi, tulisan, warna, dan bentuk. Detail produksi dikonfirmasi sesuai desain.",
     "inquiryText": "Halo Kayory.id, saya ingin konsultasi Custom Pin. Bisa dibantu informasi pilihan bahan dan pemesanannya?"
   }

@@ -13,12 +13,6 @@ import {
 import type { Product } from '@/data/products';
 import WhatsAppLink from '@/components/ui/WhatsAppLink';
 
-const backgrounds = [
-  ['white', 'Putih', '#fff'],
-  ['cyan', 'Tosca', '#04b3cf'],
-  ['graphite', 'Abu-abu gelap', '#252b2d'],
-] as const;
-
 export default function ProductModal({
   product,
   onClose,
@@ -29,9 +23,7 @@ export default function ProductModal({
   const dialog = useRef<HTMLDialogElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
 
-  const [selectedColor, setSelectedColor] = useState(0);
   const [activePhoto, setActivePhoto] = useState(0);
-  const [background, setBackground] = useState<(typeof backgrounds)[number][0]>('white');
 
   useEffect(() => {
     if (!product) return;
@@ -95,7 +87,7 @@ export default function ProductModal({
           } as React.CSSProperties
         }
       >
-        <div className="modal-art" data-background={background}>
+        <div className="modal-art">
           <span className="eyebrow">
             KAYORY OBJECTS / {product.id.toUpperCase()}
           </span>
@@ -139,50 +131,9 @@ export default function ProductModal({
             </div>
           </dl>
 
-          <fieldset className="color-options modal-background-options">
-            <legend>Latar foto</legend>
-            {backgrounds.map(([value, label, color]) => (
-              <button
-                type="button"
-                key={value}
-                style={{ backgroundColor: color }}
-                className={background === value ? 'selected' : ''}
-                aria-label={label}
-                aria-pressed={background === value}
-                onClick={() => setBackground(value)}
-              />
-            ))}
-          </fieldset>
-
-          <fieldset className="color-options">
-            <legend>Color inspiration</legend>
-
-            {product.colors.map((color, index) => (
-              <button
-                key={color}
-                style={{ backgroundColor: color }}
-                className={
-                  selectedColor === index
-                    ? 'selected'
-                    : ''
-                }
-                aria-label={`Color ${color}`}
-                aria-pressed={selectedColor === index}
-                onClick={() => setSelectedColor(index)}
-              />
-            ))}
-
-            <span>Made your way</span>
-          </fieldset>
-
           <WhatsAppLink
             className="button-cyan"
-            message={
-              `${product.inquiryText} ` +
-              `Saya tertarik dengan warna ${
-                product.colors[selectedColor]
-              }.`
-            }
+            message={product.inquiryText}
           >
             Ask about this piece
           </WhatsAppLink>
