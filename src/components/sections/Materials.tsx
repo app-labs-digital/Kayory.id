@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import CoasterViewer from '@/components/product/CoasterViewer';
+import ProductPhoto from '@/components/product/ProductPhoto';
+import { productCutout } from '@/data/products';
 
 const materials = [
   {
@@ -12,6 +13,7 @@ const materials = [
       'A smooth, glass-like canvas for your ideas. Lightweight, tactile, and ready for a little color.',
     detail: 'Smooth edges / custom shapes',
     type: 'acrylic',
+    photo: { src: productCutout('pin-acrylic'), name: 'Pin acrylic' },
   },
   {
     name: 'Rubber',
@@ -20,6 +22,7 @@ const materials = [
       'Pilihan untuk keychain, patch, label, dan pin. Bentuk, warna, serta detailnya dibahas sesuai desain pesanan.',
     detail: 'Keychain / patch / label / pin',
     type: 'metal',
+    photo: { src: productCutout('jibbitz-rubber'), name: 'Jibbitz rubber' },
   },
   {
     name: 'Tatami & cameleon',
@@ -28,6 +31,7 @@ const materials = [
       'Pilihan patch untuk melengkapi identitas pakaian, tas, dan komunitas. Konsultasikan tampilan yang kamu inginkan.',
     detail: 'Pilihan patch / desain custom',
     type: 'print',
+    photo: null,
   },
   {
     name: 'Enamel & velcro',
@@ -36,13 +40,15 @@ const materials = [
       'Enamel tersedia untuk keychain dan pin; velcro untuk pemasangan patch. Keduanya dipilih sesuai fungsi produk, bukan sebagai bahan yang sama.',
     detail: 'Enamel: keychain & pin / velcro: patch',
     type: 'coating',
+    photo: { src: productCutout('keychain-enamel-2'), name: 'Keychain enamel' },
   },
   {
     name: 'Custom Coaster',
-    label: 'BODUO / CUSTOM COASTER',
+    label: 'CUSTOM COASTER',
     copy: 'Coaster dengan desain personal untuk meja, hadiah, atau kebutuhan merchandise.',
     detail: 'Logo, ilustrasi, warna, dan bentuk custom',
     type: 'coaster',
+    photo: { src: productCutout('coaster-rubber'), name: 'Custom Coaster' },
   },
 ];
 
@@ -73,31 +79,25 @@ export default function Materials() {
       </h2>
 
       <div className="material-layout">
-        {material.type === 'coaster' ? (
-          <CoasterViewer />
-        ) : (
-          <div
-            className={`material-macro macro-${material.type}`}
-            role="img"
-            aria-label={`Abstract macro representation of ${material.name}`}
-          >
+        <div className={material.type === 'coaster' ? 'coaster-showcase material-coaster' : `material-macro macro-${material.type}`}>
+          {material.type !== 'coaster' && (
             <span className="macro-label mono">
               MATERIAL STUDY / 0{active + 1}
             </span>
+          )}
 
-            <div className="macro-object" key={material.type}>
-              <i />
-              <i />
-              <i />
-              <i />
-              <span>k.</span>
-            </div>
+          {material.photo ? (
+            <ProductPhoto key={material.type} {...material.photo} className="material-photo" sizes="(max-width: 540px) 60vw, 330px" />
+          ) : (
+            <p className="material-photo-missing" role="status">Foto tatami atau cameleon belum tersedia.</p>
+          )}
 
+          {material.type !== 'coaster' && (
             <span className="macro-caption mono">
               KAYORY.ID / UP CLOSE
             </span>
-          </div>
-        )}
+          )}
+        </div>
 
         <div className="material-content">
           <div

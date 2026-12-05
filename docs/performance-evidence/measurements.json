@@ -1,0 +1,705 @@
+{
+  "lighthouse": {
+    "mobile": {
+      "baseline": [
+        {
+          "score": {
+            "performance": 40,
+            "accessibility": 96,
+            "best-practices": 96,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 1360.5848,
+            "largest-contentful-paint": 13357.877199999999,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 3321.999999999999,
+            "interactive": 17302.127200000003,
+            "total-byte-weight": 3710405
+          },
+          "jsTransfer": 1720903,
+          "imageTransfer": 380636,
+          "initialGlb": 1,
+          "benchmarkIndex": 2353.5
+        },
+        {
+          "score": {
+            "performance": 42,
+            "accessibility": 96,
+            "best-practices": 96,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 1357.351,
+            "largest-contentful-paint": 13845.0265,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 2186.5,
+            "interactive": 16002.2265,
+            "total-byte-weight": 3710405
+          },
+          "jsTransfer": 1720903,
+          "imageTransfer": 380636,
+          "initialGlb": 1,
+          "benchmarkIndex": 2146.5
+        },
+        {
+          "score": {
+            "performance": 41,
+            "accessibility": 96,
+            "best-practices": 96,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 1357.3338108440078,
+            "largest-contentful-paint": 13628.834168977013,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 2738.9996418669944,
+            "interactive": 15608.567514248114,
+            "total-byte-weight": 3710405
+          },
+          "jsTransfer": 1720903,
+          "imageTransfer": 380636,
+          "initialGlb": 1,
+          "benchmarkIndex": 2200.5
+        }
+      ],
+      "optimized": [
+        {
+          "score": {
+            "performance": 62,
+            "accessibility": 96,
+            "best-practices": 96,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 904.1062,
+            "largest-contentful-paint": 3130.1593000000003,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 4081.9203499999994,
+            "interactive": 9330.488505000001,
+            "total-byte-weight": 1901647
+          },
+          "jsTransfer": 460437,
+          "imageTransfer": 303209,
+          "initialGlb": 1,
+          "benchmarkIndex": 2476
+        },
+        {
+          "score": {
+            "performance": 65,
+            "accessibility": 96,
+            "best-practices": 96,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 903.1242,
+            "largest-contentful-paint": 3081.6863,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 2503.6568499999994,
+            "interactive": 7164.345455000001,
+            "total-byte-weight": 1901647
+          },
+          "jsTransfer": 460437,
+          "imageTransfer": 303209,
+          "initialGlb": 1,
+          "benchmarkIndex": 2273.5
+        },
+        {
+          "score": {
+            "performance": 65,
+            "accessibility": 96,
+            "best-practices": 96,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 903.4208000000001,
+            "largest-contentful-paint": 3119.1312000000007,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 2410.4344000000006,
+            "interactive": 7192.82192,
+            "total-byte-weight": 1901647
+          },
+          "jsTransfer": 460437,
+          "imageTransfer": 303209,
+          "initialGlb": 1,
+          "benchmarkIndex": 2295.5
+        }
+      ]
+    },
+    "desktop": {
+      "baseline": [
+        {
+          "score": {
+            "performance": 56,
+            "accessibility": 96,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 324.3126,
+            "largest-contentful-paint": 2741.4689,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 772.3437,
+            "interactive": 3371.5189,
+            "total-byte-weight": 3588228
+          },
+          "jsTransfer": 1720903,
+          "imageTransfer": 258459,
+          "initialGlb": 1,
+          "benchmarkIndex": 2090
+        },
+        {
+          "score": {
+            "performance": 52,
+            "accessibility": 96,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 334.09242085135946,
+            "largest-contentful-paint": 2753.9579469155588,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 1879.6344739358008,
+            "interactive": 4406.839878479411,
+            "total-byte-weight": 3588228
+          },
+          "jsTransfer": 1720903,
+          "imageTransfer": 258459,
+          "initialGlb": 1,
+          "benchmarkIndex": 2216
+        },
+        {
+          "score": {
+            "performance": 61,
+            "accessibility": 96,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 323.9759,
+            "largest-contentful-paint": 2703.945775,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 537.5301250000002,
+            "interactive": 3016.5439675000002,
+            "total-byte-weight": 3588228
+          },
+          "jsTransfer": 1720903,
+          "imageTransfer": 258459,
+          "initialGlb": 1,
+          "benchmarkIndex": 1953
+        }
+      ],
+      "optimized": [
+        {
+          "score": {
+            "performance": 69,
+            "accessibility": 96,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 245.56420000000003,
+            "largest-contentful-paint": 602.3463,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 1658.10895,
+            "interactive": 2790.226455,
+            "total-byte-weight": 1757098
+          },
+          "jsTransfer": 460437,
+          "imageTransfer": 158660,
+          "initialGlb": 1,
+          "benchmarkIndex": 2144.5
+        },
+        {
+          "score": {
+            "performance": 76,
+            "accessibility": 96,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 242.42849999999999,
+            "largest-contentful-paint": 634.249875,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 559.78575,
+            "interactive": 1690.8284250000002,
+            "total-byte-weight": 1757098
+          },
+          "jsTransfer": 460437,
+          "imageTransfer": 158660,
+          "initialGlb": 1,
+          "benchmarkIndex": 2250
+        },
+        {
+          "score": {
+            "performance": 76,
+            "accessibility": 96,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 243.19799999999998,
+            "largest-contentful-paint": 643.5965,
+            "cumulative-layout-shift": 0,
+            "total-blocking-time": 571.9010000000001,
+            "interactive": 1698.4059000000002,
+            "total-byte-weight": 1757098
+          },
+          "jsTransfer": 460437,
+          "imageTransfer": 158660,
+          "initialGlb": 1,
+          "benchmarkIndex": 2238.5
+        }
+      ]
+    }
+  },
+  "network": {
+    "3124": [
+      {
+        "caseName": "cold",
+        "modelReadyMs": 20793,
+        "bytes": 3501352,
+        "js": 1720903,
+        "images": 172099,
+        "glb": 1349127,
+        "cacheHits": 0,
+        "requests": 13
+      },
+      {
+        "caseName": "warm",
+        "modelReadyMs": 12045,
+        "bytes": 1565705,
+        "js": 0,
+        "images": 172099,
+        "glb": 1349127,
+        "cacheHits": 10,
+        "requests": 13
+      }
+    ],
+    "3125": [
+      {
+        "caseName": "cold",
+        "modelReadyMs": 11046,
+        "bytes": 1803972,
+        "js": 460437,
+        "images": 206077,
+        "glb": 1059536,
+        "cacheHits": 0,
+        "requests": 14
+      },
+      {
+        "caseName": "warm",
+        "modelReadyMs": 2251,
+        "bytes": 513,
+        "js": 0,
+        "images": 226,
+        "glb": 0,
+        "cacheHits": 13,
+        "requests": 14
+      }
+    ]
+  },
+  "inventory": {
+    "models": {
+      "keychain-acrylic": {
+        "before": {
+          "bytes": 1348908,
+          "vertices": 18538,
+          "triangles": 35336,
+          "drawPrimitives": 16,
+          "meshes": 16,
+          "materials": 4,
+          "textures": [
+            {
+              "w": 1024,
+              "h": 1024,
+              "format": "png",
+              "rgbaBytes": 4194304
+            }
+          ]
+        },
+        "after": {
+          "bytes": 1059260,
+          "vertices": 18538,
+          "triangles": 35336,
+          "drawPrimitives": 16,
+          "meshes": 16,
+          "materials": 4,
+          "textures": [
+            {
+              "w": 1024,
+              "h": 1024,
+              "format": "webp",
+              "rgbaBytes": 4194304
+            }
+          ]
+        },
+        "file": "out/showcase-optimized/majestic_boys_acrylic-webp-8dc40d2c8f96.glb"
+      },
+      "keychain-rubber": {
+        "before": {
+          "bytes": 596256,
+          "vertices": 10078,
+          "triangles": 15944,
+          "drawPrimitives": 15,
+          "meshes": 15,
+          "materials": 4,
+          "textures": [
+            {
+              "w": 362,
+              "h": 808,
+              "format": "png",
+              "rgbaBytes": 1169984
+            }
+          ]
+        },
+        "after": {
+          "bytes": 497460,
+          "vertices": 10078,
+          "triangles": 15944,
+          "drawPrimitives": 15,
+          "meshes": 15,
+          "materials": 4,
+          "textures": [
+            {
+              "w": 362,
+              "h": 808,
+              "format": "webp",
+              "rgbaBytes": 1169984
+            }
+          ]
+        },
+        "file": "out/showcase-optimized/sunpride_rubber-webp-7a62c104a001.glb"
+      },
+      "keychain-enamel": {
+        "before": {
+          "bytes": 460180,
+          "vertices": 10668,
+          "triangles": 20828,
+          "drawPrimitives": 11,
+          "meshes": 11,
+          "materials": 4,
+          "textures": [
+            {
+              "w": 275,
+              "h": 420,
+              "format": "png",
+              "rgbaBytes": 462000
+            }
+          ]
+        },
+        "after": {
+          "bytes": 417116,
+          "vertices": 10668,
+          "triangles": 20828,
+          "drawPrimitives": 11,
+          "meshes": 11,
+          "materials": 4,
+          "textures": [
+            {
+              "w": 275,
+              "h": 420,
+              "format": "webp",
+              "rgbaBytes": 462000
+            }
+          ]
+        },
+        "file": "out/showcase-optimized/enamel_orange-webp-75733fdaac47.glb"
+      },
+      "patch": {
+        "before": {
+          "bytes": 2250148,
+          "vertices": 46704,
+          "triangles": 93264,
+          "drawPrimitives": 10,
+          "meshes": 10,
+          "materials": 8,
+          "textures": []
+        },
+        "after": {
+          "bytes": 551380,
+          "vertices": 46704,
+          "triangles": 93264,
+          "drawPrimitives": 10,
+          "meshes": 10,
+          "materials": 8,
+          "textures": []
+        },
+        "file": "out/showcase-optimized/3xkick_rubber_patch_v3-meshopt-3fbce97460db.glb"
+      },
+      "patch-velcro": {
+        "before": {
+          "bytes": 8217720,
+          "vertices": 121684,
+          "triangles": 241920,
+          "drawPrimitives": 3,
+          "meshes": 3,
+          "materials": 3,
+          "textures": [
+            {
+              "w": 860,
+              "h": 861,
+              "format": "png",
+              "rgbaBytes": 2961840
+            },
+            {
+              "w": 768,
+              "h": 768,
+              "format": "png",
+              "rgbaBytes": 2359296
+            }
+          ]
+        },
+        "after": {
+          "bytes": 2436088,
+          "vertices": 121684,
+          "triangles": 241920,
+          "drawPrimitives": 3,
+          "meshes": 3,
+          "materials": 3,
+          "textures": [
+            {
+              "w": 860,
+              "h": 861,
+              "format": "png",
+              "rgbaBytes": 2961840
+            },
+            {
+              "w": 768,
+              "h": 768,
+              "format": "png",
+              "rgbaBytes": 2359296
+            }
+          ]
+        },
+        "file": "out/showcase-optimized/kri_john_lie_velcro-meshopt-b61a213f19aa.glb"
+      },
+      "label-rubber": {
+        "before": {
+          "bytes": 1512880,
+          "vertices": 31390,
+          "triangles": 62652,
+          "drawPrimitives": 7,
+          "meshes": 7,
+          "materials": 7,
+          "textures": []
+        },
+        "after": {
+          "bytes": 382748,
+          "vertices": 31390,
+          "triangles": 62652,
+          "drawPrimitives": 7,
+          "meshes": 7,
+          "materials": 7,
+          "textures": []
+        },
+        "file": "out/showcase-optimized/patterne_rubber_label_v2-meshopt-5ea283b7dd2c.glb"
+      },
+      "coaster": {
+        "before": {
+          "bytes": 1271284,
+          "vertices": 2510,
+          "triangles": 3932,
+          "drawPrimitives": 3,
+          "meshes": 3,
+          "materials": 3,
+          "textures": [
+            {
+              "w": 1200,
+              "h": 1200,
+              "format": "png",
+              "rgbaBytes": 5760000
+            }
+          ]
+        },
+        "after": {
+          "bytes": 701520,
+          "vertices": 2510,
+          "triangles": 3932,
+          "drawPrimitives": 3,
+          "meshes": 3,
+          "materials": 3,
+          "textures": [
+            {
+              "w": 1200,
+              "h": 1200,
+              "format": "webp",
+              "rgbaBytes": 5760000
+            }
+          ]
+        },
+        "file": "out/showcase-optimized/kayory_coaster_boduo-webp-dd078015dbac.glb"
+      },
+      "magnet": {
+        "before": {
+          "bytes": 233972,
+          "vertices": 3305,
+          "triangles": 6468,
+          "drawPrimitives": 3,
+          "meshes": 3,
+          "materials": 3,
+          "textures": [
+            {
+              "w": 1024,
+              "h": 1024,
+              "format": "png",
+              "rgbaBytes": 4194304
+            }
+          ]
+        },
+        "after": {
+          "bytes": 168312,
+          "vertices": 3305,
+          "triangles": 6468,
+          "drawPrimitives": 3,
+          "meshes": 3,
+          "materials": 3,
+          "textures": [
+            {
+              "w": 1024,
+              "h": 1024,
+              "format": "webp",
+              "rgbaBytes": 4194304
+            }
+          ]
+        },
+        "file": "out/showcase-optimized/custom_acrylic_magnet_v2-webp-a55b9ab777e9.glb"
+      },
+      "pin": {
+        "before": {
+          "bytes": 642216,
+          "vertices": 19282,
+          "triangles": 38540,
+          "drawPrimitives": 27,
+          "meshes": 27,
+          "materials": 8,
+          "textures": []
+        },
+        "after": {
+          "bytes": 642216,
+          "vertices": 19282,
+          "triangles": 38540,
+          "drawPrimitives": 27,
+          "meshes": 27,
+          "materials": 8,
+          "textures": []
+        },
+        "file": "out/models/custom_enamel_pin_gold.glb"
+      }
+    },
+    "beforeJS": {
+      "bytes": 1831439,
+      "count": 9
+    },
+    "afterJS": {
+      "bytes": 1847297,
+      "count": 13
+    },
+    "beforeImages": {
+      "bytes": 16633435,
+      "count": 135
+    },
+    "afterImages": {
+      "bytes": 18689535,
+      "count": 190
+    },
+    "optimizedImages": {
+      "bytes": 2056100,
+      "count": 55
+    },
+    "unchangedPhotoSources": 46,
+    "firstModel": {
+      "before": {
+        "bytes": 1348908,
+        "vertices": 18538,
+        "triangles": 35336,
+        "drawPrimitives": 16,
+        "meshes": 16,
+        "materials": 4,
+        "textures": [
+          {
+            "w": 1024,
+            "h": 1024,
+            "format": "png",
+            "rgbaBytes": 4194304
+          }
+        ]
+      },
+      "after": {
+        "bytes": 1059260,
+        "vertices": 18538,
+        "triangles": 35336,
+        "drawPrimitives": 16,
+        "meshes": 16,
+        "materials": 4,
+        "textures": [
+          {
+            "w": 1024,
+            "h": 1024,
+            "format": "webp",
+            "rgbaBytes": 4194304
+          }
+        ]
+      },
+      "file": "out/showcase-optimized/majestic_boys_acrylic-webp-8dc40d2c8f96.glb"
+    }
+  },
+  "webgl": {
+    "timings": [
+      [
+        "majestic_boys_acrylic-webp-8dc40d2c8f96.glb",
+        487
+      ],
+      [
+        "sunpride_rubber-webp-7a62c104a001.glb",
+        184
+      ],
+      [
+        "enamel_orange-webp-75733fdaac47.glb",
+        2171
+      ],
+      [
+        "3xkick_rubber_patch_v3-meshopt-3fbce97460db.glb",
+        182
+      ],
+      [
+        "kri_john_lie_velcro-meshopt-b61a213f19aa.glb",
+        221
+      ],
+      [
+        "patterne_rubber_label_v2-meshopt-5ea283b7dd2c.glb",
+        241
+      ],
+      [
+        "kayory_coaster_boduo-webp-dd078015dbac.glb",
+        363
+      ],
+      [
+        "custom_acrylic_magnet_v2-webp-a55b9ab777e9.glb",
+        1504
+      ],
+      [
+        "custom_enamel_pin_gold.glb",
+        766
+      ]
+    ],
+    "firstHeap": 1823468,
+    "after": 11180612,
+    "contexts": 1,
+    "cache": 3
+  },
+  "visual": {
+    "variation": [
+      0,
+      0,
+      0,
+      0,
+      0.01,
+      0,
+      0,
+      0,
+      0
+    ],
+    "rotationPausesOffscreen": true
+  }
+}

@@ -1318,6 +1318,20 @@ dialog {
   height: clamp(290px, 58vw, 500px);
 }
 
+.material-coaster { place-items: center; }
+
+.material-photo.product-photo {
+  width: min(65%, 330px);
+  height: 72%;
+  transform: rotate(-15deg);
+  animation: macro-in 0.7s var(--ease);
+}
+
+.material-photo-missing {
+  padding: 24px;
+  text-align: center;
+}
+
 .coaster-stage {
   position: relative;
 }
@@ -1330,7 +1344,6 @@ dialog {
   width: 100%;
   height: 100%;
   background: transparent;
-  transition: opacity 220ms ease;
 }
 
 .coaster-stage > model-viewer {
@@ -1351,13 +1364,6 @@ dialog {
 
 .coaster-showcase[data-state='ready'] .coaster-poster {
   opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .coaster-stage > model-viewer,
-  .coaster-poster {
-    transition: none;
-  }
 }
 
 .macro-label {
@@ -2358,6 +2364,11 @@ dialog {
   bottom: 25px;
   left: 0;
   right: 0;
+  width: max-content;
+  margin-inline: auto;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--graphite);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3901,6 +3912,8 @@ dialog {
     margin-top: -10px;
   }
 
+  .modal-product .product-photo-frame { inset-block-start: 38px; }
+
   .modal-close {
     right: 12px;
     top: 12px;
@@ -4669,6 +4682,17 @@ dialog {
 }
 .footer .footer-bottom > nav > a {
   font-size: 12px;
+  white-space: nowrap;
+}
+.footer .footer-bottom > nav > a > svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: currentColor;
+}
+.footer .footer-bottom > nav > a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
 }
 .footer .footer-bottom > .mono {
   font-size: 10px;
@@ -4892,6 +4916,15 @@ dialog {
   height: 100%;
   margin-inline: auto;
 }
+.highlight-stage .coaster-showcase[data-staged='true'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.highlight-stage .coaster-showcase[data-staged='true'] model-viewer {
+  pointer-events: none;
+}
 .highlight-index {
   position: absolute;
   top: 20px;
@@ -4996,7 +5029,13 @@ dialog {
   inset: 0;
   overflow: hidden;
 }
-.product-photo-frame > img { object-fit: contain; }
+.product-photo-frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .product-photo-missing {
   display: grid;
   place-items: center;
@@ -5040,10 +5079,6 @@ dialog {
   font-size: 11px;
 }
 .about-charm .product-photo img { transform: none; }
-.about-charm .product-photo-frame {
-  inset-block-start: auto;
-  aspect-ratio: 1;
-}
 .process-visual .product-photo {
   filter: drop-shadow(20px 20px 24px #0007);
   opacity: 1;
@@ -5090,4 +5125,114 @@ dialog {
     bottom: 8%;
     right: 4%;
   }
+}
+
+/* Keep touch controls and long labels usable at their natural content width. */
+.products-section .collection-tabs > button {
+  min-block-size: 44px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.products-section .collection-tabs > button > .mono { grid-row: auto; padding-top: 0; }
+.products-section .collection-tabs > button > span:nth-child(2) {
+  max-width: none;
+  overflow-wrap: break-word;
+}
+.products-section .collection-tabs > button > svg {
+  display: block;
+  position: static;
+}
+.nav-wa-short { display: none; }
+.mobile-menu nav a[aria-current='location'] { color: var(--brand-light); }
+.process-mobile-steps > button { min-block-size: 44px; }
+
+.product-modal {
+  max-height: calc(100dvh - max(24px, env(safe-area-inset-top)) - max(24px, env(safe-area-inset-bottom)));
+}
+.modal-close-dock {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: 5;
+}
+.modal-close { width: 44px; height: 44px; }
+.modal-art { background: #fff; }
+.modal-art[data-background='cyan'] { background: var(--cyan); }
+.modal-art[data-background='graphite'] { background: #252b2d; }
+.modal-art::before { background: none; }
+.modal-art > .eyebrow { color: #30454b; }
+.modal-art[data-background='graphite'] > .eyebrow { color: #aac1c8; }
+.modal-background-options { margin-bottom: 16px; }
+
+@media (min-width: 360px) and (max-width: 768px) {
+  .products-section .collection-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .nav-order .button,
+  .menu-trigger,
+  .footer .footer-bottom > nav > a,
+  .footer-store-heading > .text-link { min-block-size: 44px; }
+  .contact-details .eyebrow { font-size: 10px; white-space: normal; }
+}
+
+@media (max-width: 540px) {
+  .navbar,
+  .navbar.is-scrolled {
+    gap: 8px;
+    padding-inline: clamp(10px, 3vw, 17px);
+    top: max(8px, env(safe-area-inset-top));
+  }
+  .nav-order { display: block; margin-inline-start: auto; }
+  .nav-order .button { min-inline-size: 44px; padding: 8px; font-size: 10px; gap: 4px; }
+  .nav-order .button > svg, .nav-wa-full { display: none; }
+  .nav-wa-short { display: inline; }
+  .section-top > .mono { font-size: 8px; overflow-wrap: anywhere; }
+  .hero.hero-highlight .hero-intro h1 { font-size: clamp(31px, 9.4vw, 38px); }
+  .hero.hero-highlight { padding-top: max(96px, calc(env(safe-area-inset-top) + 82px)); }
+  .hero.hero-highlight .hero-world { height: clamp(245px, 40svh, 360px); }
+  .highlight-details { gap: 12px; padding-block: 16px; }
+  .products-section .collection-tabs { gap: 4px 12px; }
+  .products-section .collection-tabs > button { padding: 10px 2px; }
+  .products-section .collection-tabs > button > span:nth-child(2) { font-size: 10px; }
+  .about-composition { padding-bottom: 137px; }
+  .about-charm { right: 4%; bottom: 14px; }
+  .about-bottom { margin-top: 0; }
+  .gallery-one .gallery-art-type { font-size: clamp(56px, 19vw, 87px); }
+  .contact-details { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .contact-details > * { min-width: 0; overflow-wrap: anywhere; }
+  .product-modal { width: calc(100% - 24px); }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero.hero-highlight { padding-top: 92px; }
+  .hero.hero-highlight .hero-world { height: clamp(204px, 62svh, 300px); }
+  .mobile-menu { max-height: 100dvh; overflow-y: auto; }
+}
+
+.hero-poster-photo.product-photo {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(55%, 320px);
+  height: 78%;
+}
+.viewer-error {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  inset-inline: 0;
+  bottom: 0;
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.viewer-error button {
+  pointer-events: auto;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--brand);
+  text-decoration: underline;
 }

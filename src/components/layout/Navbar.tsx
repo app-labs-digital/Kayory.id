@@ -10,24 +10,37 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('home');
 
+  const navbar = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    const headings = navigation.map(([, id]) => {
+      const section = document.getElementById(id);
+      return [id, section?.querySelector('.section-top') ?? section] as const;
+    });
+    let frame = 0;
     const scroll = () => {
+      frame = 0;
       setScrolled(window.scrollY > 30);
-      const threshold = (document.querySelector('.navbar')?.getBoundingClientRect().bottom ?? 0) + 44;
+      const threshold = (navbar.current?.getBoundingClientRect().bottom ?? 0) + 44;
       let current = 'home';
-      navigation.forEach(([, id]) => {
-        const section = document.getElementById(id);
-        const content = section?.querySelector('.section-top') ?? section;
+      headings.forEach(([id, content]) => {
         if (content && content.getBoundingClientRect().top <= threshold) current = id;
       });
       setActive(current);
     };
     scroll();
-    window.addEventListener('scroll', scroll, { passive: true });
-    return () => window.removeEventListener('scroll', scroll);
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(scroll);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   const open = () => {
@@ -41,7 +54,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
+      <header ref={navbar} className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
         <a
           className="nav-brand"
           href="#home"
@@ -64,7 +77,10 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-order">
-          <WhatsAppLink className="button-small button-outline" />
+          <WhatsAppLink className="button-small button-outline">
+            <span className="nav-wa-full">Order via WhatsApp</span>
+            <span className="nav-wa-short">WhatsApp</span>
+          </WhatsAppLink>
         </div>
 
         <button

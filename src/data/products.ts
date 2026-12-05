@@ -1,9 +1,10 @@
 import { assetPath } from './asset-path';
+import { heroPosters } from './photo-previews';
 
 export type Category = 'all' | 'keychain' | 'patch' | 'label' | 'coaster' | 'magnet' | 'pin';
 export type Product = {
  id: string; name: string; subtitle: string; description: string;
- image: string; cutout?: string; alternateImage: string; artwork: string; model: string | null;
+ image: string; cutout: string; heroFallback?: string; alternateImage: string; artwork: string; model: string | null;
  modelScale?: number;
  modelRotation?: [number, number, number];
  material: string; dimensions: string; colors: string[];
@@ -12,6 +13,10 @@ export type Product = {
 };
 
 const photoDirectory = '/products/asset_kayory_tambahan';
+
+export function productCutout(name: string) {
+  return assetPath(`${photoDirectory}/cutouts/${name}.webp`);
+}
 
 export const products: Product[] = [
   {
@@ -23,11 +28,12 @@ export const products: Product[] = [
     "description": "Gantungan kunci acrylic dengan ilustrasi, nama, atau identitas brand pilihanmu.",
     "shape": "tag",
     "accent": "#02b3cf",
-    "cutout": "/products/cutouts/keychain-acrylic.png",
+    "heroFallback": "/products/cutouts/keychain-acrylic.png",
     "image": `${photoDirectory}/keychain-acrylic.webp`,
+    "cutout": productCutout('keychain-acrylic'),
     "alternateImage": `${photoDirectory}/keychain-acrylic-shaker.webp`,
     "artwork": "/products/keychain-acrylic-face.svg",
-    "model": "/models/majestic_boys_acrylic.glb",
+    "model": "/showcase-optimized/majestic_boys_acrylic-webp-8dc40d2c8f96.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
     "colors": [
       "#02b3cf",
@@ -46,11 +52,12 @@ export const products: Product[] = [
     "description": "Gantungan kunci rubber untuk desain karakter, logo komunitas, atau merchandise brand.",
     "shape": "square",
     "accent": "#668d87",
-    "cutout": "/products/cutouts/keychain-rubber.png",
+    "heroFallback": "/products/cutouts/keychain-rubber.png",
     "image": `${photoDirectory}/keychain-rubber.webp`,
+    "cutout": productCutout('keychain-rubber'),
     "alternateImage": `${photoDirectory}/keychain-rubber-2.webp`,
     "artwork": "/products/keychain-rubber-face.svg",
-    "model": "/models/sunpride_rubber.glb",
+    "model": "/showcase-optimized/sunpride_rubber-webp-7a62c104a001.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
     "colors": [
       "#668d87",
@@ -69,11 +76,12 @@ export const products: Product[] = [
     "description": "Pilihan keychain enamel untuk logo dan ilustrasi dengan karakter yang lebih tegas.",
     "shape": "star",
     "accent": "#b39b72",
-    "cutout": "/products/cutouts/keychain-enamel.png",
+    "heroFallback": "/products/cutouts/keychain-enamel.png",
     "image": `${photoDirectory}/keychain-enamel.webp`,
+    "cutout": productCutout('keychain-enamel'),
     "alternateImage": `${photoDirectory}/keychain-enamel-2.webp`,
     "artwork": "/products/keychain-enamel-face.svg",
-    "model": "/models/enamel_orange.glb",
+    "model": "/showcase-optimized/enamel_orange-webp-75733fdaac47.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
     "colors": [
       "#b39b72",
@@ -92,11 +100,12 @@ export const products: Product[] = [
     "description": "Patch rubber, tatami, dan cameleon untuk melengkapi pakaian, tas, atau identitas komunitas.",
     "shape": "square",
     "accent": "#789a91",
-    "cutout": "/products/cutouts/patch.png",
+    "heroFallback": "/products/cutouts/patch.png",
     "image": `${photoDirectory}/patch-rubber-jersey.webp`,
+    "cutout": productCutout('patch-rubber-jersey'),
     "alternateImage": `${photoDirectory}/patch-rubber-jersey-2.webp`,
     "artwork": "/products/patch-face.svg",
-    "model": "/models/3xkick_rubber_patch_v3.glb",
+    "model": "/showcase-optimized/3xkick_rubber_patch_v3-meshopt-3fbce97460db.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
     "colors": [
       "#789a91",
@@ -115,11 +124,12 @@ export const products: Product[] = [
     "description": "Patch dengan pemasangan velcro. Diskusikan desain, bentuk, dan kebutuhan penggunaannya bersama kami.",
     "shape": "square",
     "accent": "#647780",
-    "cutout": "/products/cutouts/patch-velcro.png",
+    "heroFallback": "/products/cutouts/patch-velcro.png",
     "image": `${photoDirectory}/patch-velcro.webp`,
+    "cutout": productCutout('patch-velcro'),
     "alternateImage": `${photoDirectory}/patch-velcro-2.webp`,
     "artwork": "/products/patch-velcro-face.svg",
-    "model": "/models/kri_john_lie_velcro.glb",
+    "model": "/showcase-optimized/kri_john_lie_velcro-meshopt-b61a213f19aa.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
     "colors": [
       "#647780",
@@ -138,11 +148,12 @@ export const products: Product[] = [
     "description": "Label rubber custom untuk memberi identitas pada produk dan koleksi brand.",
     "shape": "pill",
     "accent": "#b38e78",
-    "cutout": "/products/cutouts/label-rubber.png",
+    "heroFallback": "/products/cutouts/label-rubber.png",
     "image": `${photoDirectory}/label-rubber.webp`,
+    "cutout": productCutout('label-rubber'),
     "alternateImage": `${photoDirectory}/label-rubber-2.webp`,
     "artwork": "/products/label-rubber-face.svg",
-    "model": "/models/patterne_rubber_label_v2.glb",
+    "model": "/showcase-optimized/patterne_rubber_label_v2-meshopt-5ea283b7dd2c.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
     "colors": [
       "#b38e78",
@@ -161,11 +172,12 @@ export const products: Product[] = [
     "description": "Coaster dengan desain personal untuk meja, hadiah, atau kebutuhan merchandise.",
     "shape": "flower",
     "accent": "#02b3cf",
-    "cutout": "/products/cutouts/coaster.png",
+    "heroFallback": "/products/cutouts/coaster.png",
     "image": `${photoDirectory}/coaster.webp`,
+    "cutout": productCutout('coaster'),
     "alternateImage": `${photoDirectory}/coaster-rubber.webp`,
     "artwork": "/products/coaster-face.svg",
-    "model": "/models/kayory_coaster_boduo.glb",
+    "model": "/showcase-optimized/kayory_coaster_boduo-webp-dd078015dbac.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
     "colors": [
       "#02b3cf",
@@ -185,9 +197,10 @@ export const products: Product[] = [
     "shape": "heart",
     "accent": "#8e9d89",
     "image": `${photoDirectory}/magnet-acrylic.webp`,
+    "cutout": productCutout('magnet-acrylic'),
     "alternateImage": `${photoDirectory}/magnet-enamel.webp`,
     "artwork": "/products/magnet-face.svg",
-    "model": "/models/custom_acrylic_magnet_v2.glb",
+    "model": "/showcase-optimized/custom_acrylic_magnet_v2-webp-a55b9ab777e9.glb",
     "dimensions": "Ukuran disesuaikan dengan desain; konfirmasi saat konsultasi.",
     "colors": [
       "#8e9d89",
@@ -207,6 +220,7 @@ export const products: Product[] = [
     "shape": "star",
     "accent": "#b39b72",
     "image": `${photoDirectory}/pin-enamel.webp`,
+    "cutout": productCutout('pin-enamel'),
     "alternateImage": `${photoDirectory}/pin-acrylic.webp`,
     "artwork": "/products/pin-face.svg",
     "model": "/models/custom_enamel_pin_gold.glb",
@@ -225,7 +239,7 @@ for (const product of products) {
   product.image = assetPath(product.image);
   product.alternateImage = assetPath(product.alternateImage);
   product.artwork = assetPath(product.artwork);
-  if (product.cutout) product.cutout = assetPath(product.cutout);
+  if (product.heroFallback) product.heroFallback = assetPath(heroPosters[product.heroFallback] ?? product.heroFallback);
   if (product.model) product.model = assetPath(product.model);
 }
 

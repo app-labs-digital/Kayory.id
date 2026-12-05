@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import type { Product } from '@/data/products';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -11,8 +12,9 @@ import Materials from '@/components/sections/Materials';
 import Process from '@/components/sections/Process';
 import Gallery from '@/components/sections/Gallery';
 import Contact from '@/components/sections/Contact';
-import ProductModal from '@/components/product/ProductModal';
 import MotionSystem from '@/components/motion/MotionSystem';
+
+const ProductModal = dynamic(() => import('@/components/product/ProductModal'));
 
 export default function Home() {
   const [selected, setSelected] = useState<Product | null>(null);
@@ -43,11 +45,9 @@ export default function Home() {
 
       <Footer />
 
-      <ProductModal
-        key={selected?.id ?? 'none'}
-        product={selected}
-        onClose={() => setSelected(null)}
-      />
+      {selected && (
+        <ProductModal key={selected.id} product={selected} onClose={() => setSelected(null)} />
+      )}
 
       <MotionSystem />
     </>

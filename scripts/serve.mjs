@@ -15,6 +15,12 @@ import {
 } from 'node:path';
 
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { brotliCompress, constants } from 'node:zlib';
+
+const brotli = promisify(brotliCompress);
+const compressionOptions = { params: { [constants.BROTLI_PARAM_QUALITY]: 4 } };
+const compressedFiles = new Map();
 
 const outputDirectory = fileURLToPath(
   new URL('../out/', import.meta.url),
@@ -175,22 +181,44 @@ const server = createServer(
     }
 
     try {
-      const body = await readFile(file);
+      const versioned = /(?:^|\/)_next\/static\/|(?:^|\/)products\/responsive\/[^/]+-[a-f0-9]{12}\.webp$|(?:^|\/)showcase-optimized\/[^/]+-[a-f0-9]{12}\.glb$/.test(pathname);
+      const type = contentTypes[extname(file).toLowerCase()] || 'application/octet-stream';
+      const fileStat = await stat(file);
+      const compressible = /^(text\/|application\/javascript|application\/json|image\/svg\+xml)/.test(type) && fileStat.size >= 1024;
+      const acceptsBrotli = request.headers['accept-encoding']?.split(',').some((coding) => /^br(?:\s*;\s*q=(?!0(?:\.0+)?$)[\d.]+)?$/.test(coding.trim()));
+      const useBrotli = compressible && acceptsBrotli;
+      const tag = `W/"${fileStat.size.toString(16)}-${Math.trunc(fileStat.mtimeMs).toString(16)}${useBrotli ? '-br' : ''}"`;
+      const headers = {
+        'Content-Type': type,
+        'Cache-Control': statusCode === 200 && versioned ? 'public, max-age=31536000, immutable' : 'no-cache',
+        'ETag': tag,
+        'X-Content-Type-Options': 'nosniff',
+        ...(compressible && { Vary: 'Accept-Encoding' }),
+        ...(useBrotli && { 'Content-Encoding': 'br' }),
+      };
+      if (statusCode === 200 && request.headers['if-none-match']?.split(',').some((item) => item.trim() === tag)) {
+        response.writeHead(304, headers);
+        response.end();
+        return;
+      }
+      let body;
+      if (useBrotli) {
+        const key = `${file}:${tag}`;
+        if (!compressedFiles.has(key)) {
+          if (compressedFiles.size >= 32) compressedFiles.delete(compressedFiles.keys().next().value);
+          compressedFiles.set(key, readFile(file).then((bytes) => brotli(bytes, compressionOptions)).catch((error) => {
+            compressedFiles.delete(key);
+            throw error;
+          }));
+        }
+        body = await compressedFiles.get(key);
+      } else {
+        body = await readFile(file);
+      }
 
       response.writeHead(statusCode, {
-        'Content-Type':
-          contentTypes[
-            extname(file).toLowerCase()
-          ] || 'application/octet-stream',
-
+        ...headers,
         'Content-Length': body.length,
-
-        'Cache-Control':
-          pathname.startsWith('/_next/static/')
-            ? 'public, max-age=31536000, immutable'
-            : 'no-cache',
-
-        'X-Content-Type-Options': 'nosniff',
       });
 
       response.end(

@@ -1,7 +1,7 @@
 import ProductPhoto from '@/components/product/ProductPhoto';
 import { ArrowUpRight } from 'lucide-react';
 import KeychainSymbol from '@/components/ui/KeychainSymbol';
-import { products, type Product } from '@/data/products';
+import { productCutout, products, type Product } from '@/data/products';
 
 type GalleryProps = {
   onSelect: (product: Product) => void;
@@ -55,9 +55,11 @@ export default function Gallery({ onSelect }: GalleryProps) {
             <i>things.</i>
           </span>
 
-          <ProductPhoto variant="alternate"
+          <ProductPhoto
             className="gallery-charm"
-            product={products[3]}
+            sizes="(max-width: 540px) 45vw, 340px"
+            src={productCutout('patch-rubber-jersey-2')}
+            name={products[3].name}
             width={330}
             height={440}
           />
@@ -81,9 +83,11 @@ export default function Gallery({ onSelect }: GalleryProps) {
             <i>you.</i>
           </span>
 
-          <ProductPhoto variant="alternate"
+          <ProductPhoto
             className="gallery-charm"
-            product={products[6]}
+            sizes="(max-width: 540px) 45vw, 340px"
+            src={productCutout('coaster-rubber')}
+            name={products[6].name}
             width={330}
             height={440}
           />
@@ -105,16 +109,20 @@ export default function Gallery({ onSelect }: GalleryProps) {
             better together
           </span>
 
-          <ProductPhoto variant="alternate"
+          <ProductPhoto
             className="gallery-charm"
-            product={products[4]}
+            sizes="(max-width: 540px) 45vw, 340px"
+            src={productCutout('patch-velcro-2')}
+            name={products[4].name}
             width={280}
             height={370}
           />
 
-          <ProductPhoto variant="alternate"
+          <ProductPhoto
             className="gallery-charm second-charm"
-            product={products[0]}
+            sizes="(max-width: 540px) 45vw, 340px"
+            src={productCutout('keychain-acrylic-shaker')}
+            name={products[0].name}
             width={280}
             height={370}
           />

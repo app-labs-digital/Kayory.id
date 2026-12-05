@@ -10,9 +10,9 @@ export const site = {
   logo: null as string | null,
 
   // Format internasional, hanya angka. Contoh: '6281234567890'
-  whatsapp: '[WHATSAPP_NUMBER]',
+  whatsapp: '6285924801591',
 
-  instagram: '[INSTAGRAM_USERNAME]',
+  instagram: 'kayory.id',
   tiktok: '[TIKTOK_USERNAME]',
   address: 'Jalan Pasundan No. 137, Pungkur, Bandung, Jawa Barat',
   googleMapsUrl: '[GOOGLE_MAPS_URL]',

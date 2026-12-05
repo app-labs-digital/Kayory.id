@@ -4,12 +4,20 @@ import { useEffect, useRef, useState } from 'react';
 import ProductPhoto from '@/components/product/ProductPhoto';
 
 import {
+  ArrowLeft,
+  ArrowRight,
   MoveUpRight,
   X,
 } from 'lucide-react';
 
 import type { Product } from '@/data/products';
 import WhatsAppLink from '@/components/ui/WhatsAppLink';
+
+const backgrounds = [
+  ['white', 'Putih', '#fff'],
+  ['cyan', 'Tosca', '#04b3cf'],
+  ['graphite', 'Abu-abu gelap', '#252b2d'],
+] as const;
 
 export default function ProductModal({
   product,
@@ -22,6 +30,8 @@ export default function ProductModal({
   const previousFocus = useRef<HTMLElement | null>(null);
 
   const [selectedColor, setSelectedColor] = useState(0);
+  const [activePhoto, setActivePhoto] = useState(0);
+  const [background, setBackground] = useState<(typeof backgrounds)[number][0]>('white');
 
   useEffect(() => {
     if (!product) return;
@@ -40,7 +50,7 @@ export default function ProductModal({
         'overlay-open',
       );
 
-      previousFocus.current?.focus();
+      previousFocus.current?.focus({ preventScroll: true });
     };
   }, [product]);
 
@@ -49,6 +59,11 @@ export default function ProductModal({
   };
 
   if (!product) return null;
+
+  const photos = [product.image, product.alternateImage];
+  const movePhoto = (direction: number) => setActivePhoto((index) => (
+    (index + direction + photos.length) % photos.length
+  ));
 
   return (
     <dialog
@@ -62,14 +77,7 @@ export default function ProductModal({
         }
       }}
     >
-      <div
-        className="modal-shell"
-        style={
-          {
-            '--product-accent': product.accent,
-          } as React.CSSProperties
-        }
-      >
+      <div className="modal-close-dock">
         <button
           className="modal-close icon-button"
           autoFocus
@@ -78,13 +86,31 @@ export default function ProductModal({
         >
           <X size={20} />
         </button>
-
-        <div className="modal-art">
+      </div>
+      <div
+        className="modal-shell"
+        style={
+          {
+            '--product-accent': product.accent,
+          } as React.CSSProperties
+        }
+      >
+        <div className="modal-art" data-background={background}>
           <span className="eyebrow">
             KAYORY OBJECTS / {product.id.toUpperCase()}
           </span>
 
-          <ProductPhoto variant="alternate" product={product} width={480} height={620} className="modal-product" />
+          <ProductPhoto src={photos[activePhoto]} name={product.name} width={480} height={620} className="modal-product" sizes="(max-width: 540px) 88vw, 480px" eager />
+
+          <div className="image-controls" role="group" aria-label="Galeri foto produk">
+            <button type="button" className="icon-button" onClick={() => movePhoto(-1)} aria-label="Foto sebelumnya">
+              <ArrowLeft size={16} />
+            </button>
+            <span className="mono" aria-live="polite">{activePhoto + 1} / {photos.length}</span>
+            <button type="button" className="icon-button" onClick={() => movePhoto(1)} aria-label="Foto berikutnya">
+              <ArrowRight size={16} />
+            </button>
+          </div>
 
         </div>
 
@@ -112,6 +138,21 @@ export default function ProductModal({
               <dd>{product.customization}</dd>
             </div>
           </dl>
+
+          <fieldset className="color-options modal-background-options">
+            <legend>Latar foto</legend>
+            {backgrounds.map(([value, label, color]) => (
+              <button
+                type="button"
+                key={value}
+                style={{ backgroundColor: color }}
+                className={background === value ? 'selected' : ''}
+                aria-label={label}
+                aria-pressed={background === value}
+                onClick={() => setBackground(value)}
+              />
+            ))}
+          </fieldset>
 
           <fieldset className="color-options">
             <legend>Color inspiration</legend>

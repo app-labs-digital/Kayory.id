@@ -1,16 +1,52 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import CoasterViewer from '@/components/product/CoasterViewer';
+import CoasterViewer, { prefetchModel } from '@/components/product/CoasterViewer';
 import { categories, products, type Category, type Product } from '@/data/products';
 
+type Selection = { category: Category; index: number };
+const inCategory = (category: Category) =>
+  products.filter((item) => category === 'all' || item.category === category);
+const selectedProduct = ({ category, index }: Selection) => inCategory(category)[index];
+
+function requestSelection(category: Category, index: number, displayed: Selection) {
+  const requested = { category, index };
+  return {
+    requested,
+    failed: false,
+    displayed: selectedProduct(requested) === selectedProduct(displayed) ? requested : displayed,
+  };
+}
+
 export default function Hero({ onSelect }: { onSelect: (product: Product) => void }) {
-  const [category, setCategory] = useState<Category>('all');
-  const [active, setActive] = useState(0);
-  const matching = products.filter((item) => category === 'all' || item.category === category);
-  const product = matching[active % matching.length];
-  const change = (direction: number) => setActive((current) => (current + direction + matching.length) % matching.length);
+  const [selection, setSelection] = useState({
+    displayed: { category: 'all' as Category, index: 0 },
+    requested: { category: 'all' as Category, index: 0 },
+    failed: false,
+  });
+  const { displayed, requested } = selection;
+  const matching = inCategory(displayed.category);
+  const product = matching[displayed.index];
+  const requestedProducts = inCategory(requested.category);
+  const pending = requestedProducts[requested.index];
+  const adjacent = (direction: number) =>
+    requestedProducts[(requested.index + direction + requestedProducts.length) % requestedProducts.length];
+
+  const change = (direction: number) => setSelection(({ requested, displayed }) => {
+    const length = inCategory(requested.category).length;
+    return requestSelection(requested.category, (requested.index + direction + length) % length, displayed);
+  });
+
+  const settle = useCallback((candidate: Product, ready: boolean) => {
+    setSelection((current) => {
+      if (selectedProduct(current.requested) !== candidate ||
+          selectedProduct(current.displayed) === candidate) return current;
+      return ready
+        ? { ...current, displayed: current.requested }
+        : { ...current, requested: current.displayed, failed: true };
+    });
+  }, []);
 
   return (
     <section className="hero hero-highlight" id="home" aria-label="Sorotan produk Kayory">
@@ -21,14 +57,26 @@ export default function Hero({ onSelect }: { onSelect: (product: Product) => voi
 
       <div className={product.id === 'coaster' ? 'highlight-stage highlight-stage--coaster' : 'highlight-stage'}>
         <span className="highlight-index mono" aria-hidden="true">
-          {String(active + 1).padStart(2, '0')} <span>/ {String(matching.length).padStart(2, '0')}</span>
+          {String(displayed.index + 1).padStart(2, '0')} <span>/ {String(matching.length).padStart(2, '0')}</span>
         </span>
         <div className="hero-world">
-          <CoasterViewer key={product.id} product={product} />
+          {(product === pending ? [product] : [product, pending]).map((item) => (
+            <CoasterViewer
+              key={item.id}
+              product={item}
+              staged={item !== product}
+              critical={displayed.category === 'all' && displayed.index === 0 && item === product}
+              nextModel={product === pending && matching.length > 1 ? matching[(displayed.index + 1) % matching.length].model : null}
+              onSettled={settle}
+            />
+          ))}
+          {selection.failed && (
+            <span className="viewer-error mono" role="status">Model 3D gagal dimuat. Pilih produk lagi untuk mencoba ulang.</span>
+          )}
         </div>
         {matching.length > 1 && <>
-          <button type="button" className="highlight-arrow highlight-prev" onClick={() => change(-1)} aria-label="Produk sebelumnya"><ArrowLeft size={20} /></button>
-          <button type="button" className="highlight-arrow highlight-next" onClick={() => change(1)} aria-label="Produk berikutnya"><ArrowRight size={20} /></button>
+          <button type="button" className="highlight-arrow highlight-prev" onPointerEnter={(event) => { if (event.pointerType === 'mouse') prefetchModel(adjacent(-1).model); }} onClick={() => change(-1)} aria-label="Produk sebelumnya"><ArrowLeft size={20} /></button>
+          <button type="button" className="highlight-arrow highlight-next" onPointerEnter={(event) => { if (event.pointerType === 'mouse') prefetchModel(adjacent(1).model); }} onClick={() => change(1)} aria-label="Produk berikutnya"><ArrowRight size={20} /></button>
         </>}
       </div>
 
@@ -42,7 +90,7 @@ export default function Hero({ onSelect }: { onSelect: (product: Product) => voi
       </div>
 
       <nav className="highlight-categories" aria-label="Kategori produk">
-        {categories.map((item) => <button type="button" key={item.id} aria-pressed={category === item.id} onClick={() => { setCategory(item.id); setActive(0); }}>{item.label}</button>)}
+        {categories.map((item) => <button type="button" key={item.id} aria-pressed={displayed.category === item.id} onClick={() => setSelection(({ displayed }) => requestSelection(item.id, 0, displayed))}>{item.label}</button>)}
       </nav>
     </section>
   );

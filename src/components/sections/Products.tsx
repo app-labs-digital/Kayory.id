@@ -1,6 +1,7 @@
 'use client';
 
 import ProductPhoto from '@/components/product/ProductPhoto';
+import { warmPhoto } from '@/data/photo-sources';
 import { useRef, useState } from 'react';
 
 import {
@@ -21,7 +22,7 @@ export default function Products({
   onSelect: (product: Product) => void;
 }) {
   const [active, setActive] = useState(0);
-  const startX = useRef(0);
+  const touchStart = useRef({x: 0, y: 0});
   const product = products[active];
 
   const change = (direction: number) =>
@@ -32,6 +33,7 @@ export default function Products({
     );
 
   const stageWord = product.category;
+  const warmDetails = () => warmPhoto(product.image, '(max-width: 540px) 88vw, 480px');
 
   return (
     <section
@@ -71,15 +73,15 @@ export default function Products({
           } as React.CSSProperties
         }
         onTouchStart={(event) => {
-          startX.current = event.touches[0].clientX;
+          const { clientX: x, clientY: y } = event.touches[0];
+          touchStart.current = { x, y };
         }}
         onTouchEnd={(event) => {
-          const delta =
-            event.changedTouches[0].clientX -
-            startX.current;
-
-          if (Math.abs(delta) > 50) {
-            change(delta < 0 ? 1 : -1);
+          const { clientX, clientY } = event.changedTouches[0];
+          const x = clientX - touchStart.current.x;
+          const y = clientY - touchStart.current.y;
+          if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y)) {
+            change(x < 0 ? 1 : -1);
           }
         }}
       >
@@ -109,11 +111,14 @@ export default function Products({
         <button
           className="collection-object"
           onClick={() => onSelect(product)}
+          onFocus={warmDetails}
+          onPointerEnter={(event) => { if (event.pointerType === 'mouse') warmDetails(); }}
           aria-label={`Take a closer look at ${product.name}`}
         >
           <ProductPhoto
             key={product.id}
-            product={product}
+            src={product.cutout}
+            name={product.name}
             width={440}
             height={590}
             className="collection-keychain"

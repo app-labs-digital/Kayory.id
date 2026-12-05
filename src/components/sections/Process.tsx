@@ -2,7 +2,7 @@
 
 import ProductPhoto from '@/components/product/ProductPhoto';
 import { useEffect, useRef, useState } from 'react';
-import { products } from '@/data/products';
+import { productCutout } from '@/data/products';
 
 const steps = [
   [
@@ -36,6 +36,15 @@ const steps = [
     'Your personal piece is packed and ready to meet you. The next chapter? Wherever you take it.',
   ],
 ];
+
+const stepPhotos = [
+  ['pin-enamel-2', 'Pin enamel'],
+  ['magnet-rubber', 'Magnet rubber'],
+  ['label-rubber-2', 'Label rubber'],
+  ['webbing-strap', 'Webbing strap'],
+  ['magnet-enamel', 'Magnet enamel'],
+  ['strap-rubber', 'Strap rubber'],
+] as const;
 
 export default function Process() {
   const root = useRef<HTMLElement>(null);
@@ -106,8 +115,10 @@ export default function Process() {
             <div className="process-orbit" />
 
             <ProductPhoto
-              product={products[active]}
+              src={productCutout(stepPhotos[active][0])}
+              name={stepPhotos[active][1]}
               key={active}
+              sizes="(max-width: 540px) 62vw, 340px"
               width={340}
               height={430}
               className="process-charm"

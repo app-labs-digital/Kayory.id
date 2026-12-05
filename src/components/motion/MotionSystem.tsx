@@ -1,88 +1,117 @@
 'use client';
 
 import { useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
 
 export default function MotionSystem() {
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const media = gsap.matchMedia();
-
     let lenis: Lenis | undefined;
-    let tick: ((time: number) => void) | undefined;
-
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      lenis = new Lenis({
-        duration: 1.05,
-        smoothWheel: true,
-        anchors: false,
-        prevent: (node) => node.closest('dialog') !== null,
-      });
-
-      lenis.on('scroll', ScrollTrigger.update);
-
-      tick = (time) => lenis?.raf(time * 1000);
-      gsap.ticker.add(tick);
-
-      gsap.utils
-        .toArray<HTMLElement>('[data-reveal]')
-        .forEach((element) => {
-          gsap.from(element, {
-            y: 32,
-            opacity: 0,
-            duration: 0.85,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: element,
-              start: 'top 91%',
-              once: true,
-            },
+    let disposed = false;
+    let releaseMotion: (() => void) | undefined;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let pending = false;
+    const initializeMotion = async () => {
+      if (preference.matches || pending) return;
+      pending = true;
+      try {
+        const [{ default: gsap }, { ScrollTrigger }, { default: Lenis }] = await Promise.all([
+          import('gsap'), import('gsap/ScrollTrigger'), import('lenis'),
+        ]);
+        if (disposed) return;
+        gsap.registerPlugin(ScrollTrigger);
+        const media = gsap.matchMedia();
+        releaseMotion = () => media.revert();
+        media.add('(prefers-reduced-motion: no-preference)', () => {
+          lenis = new Lenis({
+            duration: 1.05,
+            smoothWheel: true,
+            anchors: false,
+            prevent: (node) => node.closest('dialog') !== null,
           });
-        });
 
-      gsap.utils
-        .toArray<HTMLElement>('[data-parallax]')
-        .forEach((element) => {
+          lenis.on('scroll', ScrollTrigger.update);
+          if (document.documentElement.classList.contains('overlay-open')) lenis.stop();
+
+          const tick = (time: number) => lenis?.raf(time * 1000);
+          gsap.ticker.add(tick);
+
+          gsap.utils
+            .toArray<HTMLElement>('[data-reveal]')
+            .filter((element) => element.getBoundingClientRect().top >= window.innerHeight)
+            .forEach((element) => {
+              gsap.from(element, {
+                y: 32,
+                opacity: 0,
+                duration: 0.85,
+                ease: 'power3.out',
+                scrollTrigger: {
+                  trigger: element,
+                  start: 'top 91%',
+                  once: true,
+                },
+              });
+            });
+
+          gsap.utils
+            .toArray<HTMLElement>('[data-parallax]')
+            .forEach((element) => {
+              gsap.fromTo(
+                element,
+                { y: 35 },
+                {
+                  y: -35,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: element.parentElement,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1,
+                  },
+                },
+              );
+            });
+
           gsap.fromTo(
-            element,
-            { y: 35 },
+            '.about-copy .word',
+            { color: '#424647' },
             {
-              y: -35,
+              color: '#efefea',
+              stagger: 0.12,
               ease: 'none',
               scrollTrigger: {
-                trigger: element.parentElement,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 1,
+                trigger: '.about-copy',
+                start: 'top 78%',
+                end: 'bottom 55%',
+                scrub: 0.7,
               },
             },
           );
+
+          return () => {
+            gsap.ticker.remove(tick);
+            lenis?.destroy();
+            lenis = undefined;
+          };
         });
-
-      gsap.fromTo(
-        '.about-copy .word',
-        { color: '#424647' },
-        {
-          color: '#efefea',
-          stagger: 0.12,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.about-copy',
-            start: 'top 78%',
-            end: 'bottom 55%',
-            scrub: 0.7,
-          },
-        },
-      );
-
-      return () => {
-        if (tick) gsap.ticker.remove(tick);
-        lenis?.destroy();
-      };
-    });
+      } catch (error) {
+        console.warn('Motion enhancements could not be loaded.', error);
+      }
+    };
+    // The CSS hero is immediately visible. Load scroll effects shortly before their first section.
+    let animationSectionIsNear = false;
+    const approach = new IntersectionObserver(([entry]) => {
+      animationSectionIsNear = entry.isIntersecting;
+      if (animationSectionIsNear) void initializeMotion();
+    }, { rootMargin: '48px' });
+    const animationSection = document.getElementById('products');
+    if (animationSection) approach.observe(animationSection);
+    const onPreference = () => { if (animationSectionIsNear) void initializeMotion(); };
+    preference.addEventListener('change', onPreference);
+    const onFirstScroll = () => {
+      if (window.scrollY > 0) void initializeMotion();
+      if (pending) window.removeEventListener('scroll', onFirstScroll);
+    };
+    window.addEventListener('scroll', onFirstScroll, { passive: true });
 
     // One offset owner: the visible section content starts below the floating navbar.
     let correction: ReturnType<typeof setTimeout> | undefined;
@@ -100,7 +129,7 @@ export default function MotionSystem() {
       const top = position(id);
       if (top === null) return;
       if (lenis) lenis.scrollTo(top, { immediate, force: true });
-      else window.scrollTo({ top, behavior: 'instant' });
+      else window.scrollTo({ top, behavior: immediate ? 'instant' : 'smooth' });
     };
     const navigate = (id: string, smooth: boolean) => {
       if (position(id) === null) return;
@@ -120,11 +149,13 @@ export default function MotionSystem() {
       const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
       if (!link || !document.getElementById(link.hash.slice(1))) return;
       event.preventDefault();
-      history.pushState(null, '', link.hash);
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
       requestAnimationFrame(() => navigate(link.hash.slice(1), !window.matchMedia('(prefers-reduced-motion: reduce)').matches));
     };
     const onHash = () => {
-      if (location.hash) navigate(decodeURIComponent(location.hash.slice(1)), false);
+      if (!location.hash) return;
+      try { navigate(decodeURIComponent(location.hash.slice(1)), false); }
+      catch { /* Ignore malformed fragments. */ }
     };
     const cancelCorrection = () => {
       destination = undefined;
@@ -143,7 +174,7 @@ export default function MotionSystem() {
     const resize = new ResizeObserver(onResize);
     const main = document.querySelector('main');
     if (main) resize.observe(main);
-    void document.fonts.ready.then(onHash);
+    void document.fonts.ready.then(() => { if (!disposed) onHash(); });
 
     const lock = new MutationObserver(() => {
       if (
@@ -171,7 +202,11 @@ export default function MotionSystem() {
       window.removeEventListener('wheel', cancelCorrection);
       window.removeEventListener('touchstart', cancelCorrection);
       window.removeEventListener('keydown', cancelCorrection);
-      media.revert();
+      disposed = true;
+      approach.disconnect();
+      preference.removeEventListener('change', onPreference);
+      window.removeEventListener('scroll', onFirstScroll);
+      releaseMotion?.();
     };
   }, []);
 

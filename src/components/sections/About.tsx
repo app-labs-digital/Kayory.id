@@ -1,7 +1,7 @@
 import ProductPhoto from '@/components/product/ProductPhoto';
 import { ArrowUpRight } from 'lucide-react';
 import KeychainSymbol from '@/components/ui/KeychainSymbol';
-import { products } from '@/data/products';
+import { productCutout, products } from '@/data/products';
 
 export default function About() {
   const words =
@@ -34,8 +34,10 @@ export default function About() {
         </h2>
 
         <div className="about-charm" data-parallax>
-          <ProductPhoto variant="alternate"
-            product={products[1]}
+          <ProductPhoto
+            src={productCutout('keychain-rubber-2')}
+            name={products[1].name}
+            sizes="(max-width: 540px) 135px, 255px"
             width={310}
             height={400}
           />
